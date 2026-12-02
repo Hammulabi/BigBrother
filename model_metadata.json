@@ -1,0 +1,55 @@
+{
+  "model": "IsolationForest",
+  "features": [
+    "n_conn",
+    "n_dst_ports",
+    "n_dst_ips",
+    "frac_rej",
+    "frac_s0",
+    "frac_sf",
+    "frac_udp",
+    "frac_icmp",
+    "bytes_out",
+    "bytes_in",
+    "mean_dur"
+  ],
+  "window": "10s",
+  "threshold": 0.6605237278377075,
+  "score": "-score_samples, alert if > threshold",
+  "trained_on": "normal windows, lab campaign 14-15 Nov 2026",
+  "sklearn": "1.9.1",
+  "metrics": {
+    "rule (>20 ports / 10 s)": {
+      "precision": 1.0,
+      "recall": 0.333,
+      "f1": 0.5,
+      "false_alarms": 0,
+      "missed": 22,
+      "caught": 11
+    },
+    "isolation_forest": {
+      "precision": 0.656,
+      "recall": 0.636,
+      "f1": 0.646,
+      "false_alarms": 11,
+      "missed": 12,
+      "caught": 21
+    },
+    "lof": {
+      "precision": 0.125,
+      "recall": 0.242,
+      "f1": 0.165,
+      "false_alarms": 56,
+      "missed": 25,
+      "caught": 8
+    },
+    "random_forest (supervised)": {
+      "precision": 0.471,
+      "recall": 0.485,
+      "f1": 0.478,
+      "false_alarms": 18,
+      "missed": 17,
+      "caught": 16
+    }
+  }
+}
